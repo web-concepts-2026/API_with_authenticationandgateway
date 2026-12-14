@@ -1,43 +1,62 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Products</title>
+  <title>GadgetHub</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <section id="login-view" class="card login" hidden>
-    <h1>Вхід</h1>
-    <form id="login-form">
-      <input name="login" placeholder="Логін" required>
-      <input name="password" type="password" placeholder="Пароль" required>
-      <button type="submit">Увійти</button>
-    </form>
-    <p id="login-error" class="error"></p>
-  </section>
-
-  <main id="main-view" hidden>
-    <header class="header">
-      <span>Привіт, <b id="user-name"></b></span>
-      <button id="logout-btn">Вийти</button>
-    </header>
-
-    <form id="search-form" class="search">
-      <input name="search" placeholder="Пошук товарів">
-      <button type="submit">Знайти</button>
-    </form>
-
-    <p id="status"></p>
-    <ul id="items" class="items"></ul>
-
-    <div class="pagination">
-      <button id="prev-btn">Назад</button>
-      <span id="page-info"></span>
-      <button id="next-btn">Далі</button>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo">Gadget<span>Hub</span></a>
+      <nav class="nav">
+        <a href="#" class="active">Catalog</a>
+        <a href="#">Deals</a>
+        <a href="#">Brands</a>
+        <a href="#">Support</a>
+      </nav>
+      <button type="button" class="wishlist-btn" id="wishlist-btn">
+        ♡ Wishlist <span class="badge" id="wishlist-count">0</span>
+      </button>
+      <div class="user-box" id="user-box" hidden>
+        <span class="user-name" id="user-name"></span>
+        <button type="button" class="wishlist-btn" id="logout-btn">Log out</button>
+      </div>
     </div>
+  </header>
+
+  <main class="container login-view" id="login-view" hidden>
+    <form class="login-form" id="login-form">
+      <h1>Sign in</h1>
+      <input id="login-input" placeholder="Login" required>
+      <input id="password-input" type="password" placeholder="Password" required>
+      <button type="submit" class="btn btn-primary">Sign in</button>
+      <p class="login-error" id="login-error"></p>
+    </form>
   </main>
 
-  <script src="app.js"></script>
+  <main class="container" id="catalog-view" hidden>
+    <div class="catalog-header">
+      <h1>Catalog</h1>
+      <p id="status" class="status"></p>
+    </div>
+
+    <ul id="products" class="product-list"></ul>
+
+    <nav class="pagination" id="pagination">
+      <button type="button" class="btn" id="previous" disabled>Previous</button>
+      <span class="page-info"></span>
+      <button type="button" class="btn" id="next" disabled>Next</button>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 GadgetHub · KSE Web Concepts · DOM practice</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
